@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =====================================================
+       templates/index.html — Main Chatbot Page
+       Flask serves this file when you visit http://localhost:5000
+       ===================================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIBot — Your Smart Assistant</title>
+
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Link to our custom stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- ===================== BACKGROUND EFFECTS ===================== -->
+  <div class="bg-grid"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <!-- ===================== MAIN CHAT CONTAINER ===================== -->
+  <div class="chat-wrapper">
+
+    <!-- ── Header ── -->
+    <header class="chat-header">
+      <div class="bot-avatar">
+        <span class="avatar-icon">🤖</span>
+        <span class="status-dot"></span>
+      </div>
+      <div class="header-info">
+        <h1 class="bot-name">AIBot</h1>
+        <p class="bot-status">Online &amp; Ready</p>
+      </div>
+      <div class="header-badge">Flask + NLP</div>
+    </header>
+
+    <!-- ── Message Window ── -->
+    <!-- All chat bubbles are injected here by script.js -->
+    <div class="chat-window" id="chatWindow">
+
+      <!-- Welcome message shown on load -->
+      <div class="message bot-message">
+        <div class="avatar">🤖</div>
+        <div class="bubble">
+          Hey there! I'm <strong>AIBot</strong> 👋<br/>
+          Ask me anything — try <em>"Hello"</em>, <em>"What's your name?"</em>, or <em>"Tell me a joke"</em>!
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Typing Indicator (hidden by default) ── -->
+    <div class="typing-indicator" id="typingIndicator">
+      <div class="avatar">🤖</div>
+      <div class="typing-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- ── Input Bar ── -->
+    <div class="chat-input-area">
+      <!-- Text input for the user's message -->
+      <input
+        type="text"
+        id="userInput"
+        class="chat-input"
+        placeholder="Type your message…"
+        autocomplete="off"
+        maxlength="300"
+      />
+      <!-- Send button -->
+      <button id="sendBtn" class="send-btn" title="Send message">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      </button>
+    </div>
+
+  </div><!-- end .chat-wrapper -->
+
+  <!-- Link to our JavaScript file (loaded at bottom so HTML is ready first) -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
